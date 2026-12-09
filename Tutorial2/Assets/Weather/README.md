@@ -19,3 +19,14 @@ Notes:
 - In Scene View, rain starts only in Play mode. Weather color/fog/light can be previewed via the Inspector buttons without Play.
 - If a specific camera does not have URP post-processing enabled, activate **Render Post-processing** on that camera.
 - Shader and visual appearance should be verified in the Unity Editor; this repository change cannot run the Unity Editor itself.
+
+## Direct scene rain toggle (no weather switch needed)
+
+The `GardenManager.unity` scene now includes a disabled root object **Rain (Toggle In Hierarchy)**.
+Enable its GameObject checkbox in the Hierarchy and enter Play mode to see rain, or leave
+it disabled for dry weather. It follows the main camera automatically.
+
+This **does not require** running the weather setup menu, selecting a profile, or
+using the weather controller. Rain is generated from particles on Play when active.
+Both URP Volume profiles remain available as independent assets if you want to compare
+sunny and cloudy settings.
