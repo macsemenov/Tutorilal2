@@ -138,6 +138,35 @@ public static class GardenWeatherSetup
             if (shader != null)
             {
                 material = new Material(shader) { name = "RainParticles" };
+                // Transparent thin streaks, rather than opaque particle squares.
+                material.SetFloat("_Surface", 1f);
+                material.SetFloat("_Blend", 0f);
+                material.SetFloat("_ZWrite", 0f);
+                material.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+                material.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+
+                const string texturePath = ProfileFolder + "/RainStreak.asset";
+                Texture2D streak = AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath);
+                if (streak == null)
+                {
+                    streak = new Texture2D(8, 64, TextureFormat.RGBA32, false);
+                    streak.name = "RainStreak";
+                    streak.wrapMode = TextureWrapMode.Clamp;
+                    for (int y = 0; y < 64; y++)
+                    {
+                        float longitudinal = Mathf.Sin(Mathf.PI * (y + 0.5f) / 64f);
+                        for (int x = 0; x < 8; x++)
+                        {
+                            float u = (x - 3.5f) / 3.5f;
+                            float alpha = Mathf.Pow(Mathf.Max(0f, 1f - u * u), 3f) * longitudinal * 0.75f;
+                            streak.SetPixel(x, y, new Color(0.82f, 0.91f, 1f, alpha));
+                        }
+                    }
+                    streak.Apply();
+                    AssetDatabase.CreateAsset(streak, texturePath);
+                }
+                if (material.HasProperty("_BaseMap")) material.SetTexture("_BaseMap", streak);
+                if (material.HasProperty("_BaseColor")) material.SetColor("_BaseColor", Color.white);
                 AssetDatabase.CreateAsset(material, materialPath);
             }
         }
