@@ -34,6 +34,13 @@ public sealed class GardenWeatherController : MonoBehaviour
             rain.transform.position = followCamera.transform.position + Vector3.up * 10f;
     }
 
+    // Called by the scene's rain bootstrap after it has created the particles.
+    public void RegisterRain(ParticleSystem particleSystem)
+    {
+        rain = particleSystem;
+        Apply();
+    }
+
     public void SetSunny() => Mode = WeatherMode.Sunny;
     public void SetCloudy() => Mode = WeatherMode.Cloudy;
 
