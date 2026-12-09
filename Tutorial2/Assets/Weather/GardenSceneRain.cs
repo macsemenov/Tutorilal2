@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// The Rain object is saved in GardenManager.unity. This component builds its
-// particles on Play, so no editor setup step is required.
+// The Rain object lives directly in GardenManager.unity. Enable it in the
+// Hierarchy to start rain in Play mode; disable it to stop.
 [DefaultExecutionOrder(-200)]
 [DisallowMultipleComponent]
 public sealed class GardenSceneRain : MonoBehaviour
@@ -90,11 +90,15 @@ public sealed class GardenSceneRain : MonoBehaviour
         Camera camera = Camera.main;
         if (camera != null) transform.position = camera.transform.position + Vector3.up * 10f;
 
-        rain.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        rain.Play(true);
+    }
 
-        var controller = GetComponentInParent<GardenWeatherController>();
-        if (controller != null) controller.RegisterRain(rain);
-        else Debug.LogWarning("Garden Scene Rain: GardenWeatherController not found in parent.");
+    private void LateUpdate()
+    {
+        if (!Application.isPlaying) return;
+        Camera camera = Camera.main;
+        if (camera != null)
+            transform.position = camera.transform.position + Vector3.up * 10f;
     }
 
     private void OnDestroy()
