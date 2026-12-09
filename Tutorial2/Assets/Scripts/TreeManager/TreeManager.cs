@@ -87,7 +87,7 @@ public class TreeManager : MonoBehaviour
 
     public void PlaySound()
     {
-        audioSource.PlayOneShot(clip);
+       audioSource.PlayOneShot(clip);
     }
 
     public void Count()
