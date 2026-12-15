@@ -17,6 +17,7 @@ public sealed class GardenSceneRain : MonoBehaviour
         ParticleSystem rain = GetComponent<ParticleSystem>();
         if (rain == null) rain = gameObject.AddComponent<ParticleSystem>();
 
+        rain.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         var main = rain.main;
         main.loop = true;
         main.duration = 4f;
@@ -87,18 +88,7 @@ public sealed class GardenSceneRain : MonoBehaviour
             renderer.sharedMaterial = runtimeMaterial;
         }
 
-        Camera camera = Camera.main;
-        if (camera != null) transform.position = camera.transform.position + Vector3.up * 10f;
-
         rain.Play(true);
-    }
-
-    private void LateUpdate()
-    {
-        if (!Application.isPlaying) return;
-        Camera camera = Camera.main;
-        if (camera != null)
-            transform.position = camera.transform.position + Vector3.up * 10f;
     }
 
     private void OnDestroy()

@@ -1364,7 +1364,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &720000002
 Transform:
   m_ObjectHideFlags: 0
@@ -1533,7 +1533,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 961739749}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
   m_Name:
@@ -1994,6 +1994,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceManager
   ui: {fileID: 310000010}
   money: 10
+  rain: {fileID: 720000001}
+  globalVolume: {fileID: 1160234426}
+  sunnyProfile: {fileID: 11400000, guid: a962a2ba628b41a09fe72e49f116bc78, type: 2}
 --- !u!1 &410000000
 GameObject:
   m_ObjectHideFlags: 0

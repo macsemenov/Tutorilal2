@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class ResourceManager : MonoBehaviour
 {
@@ -6,6 +7,11 @@ public class ResourceManager : MonoBehaviour
     public int money = 10;
     public int trees;
     public int planted;
+
+    [Header("Weather")]
+    public GameObject rain;
+    public Volume globalVolume;
+    public VolumeProfile sunnyProfile;
 
     void Start()
     {
@@ -44,7 +50,14 @@ public class ResourceManager : MonoBehaviour
     {
         trees++;
         ui.UpdateTrees(trees);
+
+        if (trees == 1)
+            rain.SetActive(false);
+
         if (trees == 5)
+        {
+            globalVolume.sharedProfile = sunnyProfile;
             ui.victory.SetActive(true);
+        }
     }
 }
