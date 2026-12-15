@@ -1,11 +1,11 @@
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 
 public class PotatoPlant : Plant
 {
     [Header("Potato")]
     public Transform mound;
-    public float moundGrowTime = 3f;
+    public float moundGrowTime = 1f;
 
     private IEnumerator Start()
     {

@@ -1,5 +1,6 @@
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
+
 
 public class GardenFruit : MonoBehaviour
 {
@@ -12,6 +13,12 @@ public class GardenFruit : MonoBehaviour
 
     public bool ripe;
     private bool landed;
+
+    private void Awake()
+    {
+        audioSource = GetComponent<AudioSource>();
+        body = GetComponent<Rigidbody>();
+    }
 
     public void StartRipening(float duration, Color from, Color to)
     {
