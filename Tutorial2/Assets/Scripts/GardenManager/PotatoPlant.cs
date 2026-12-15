@@ -17,6 +17,7 @@ public class PotatoPlant : Plant
 
         yield return Grow(mound, moundGrowTime, moundSize);
         foliage.gameObject.SetActive(false);
-        Ready = true;
+        ready = true;
+        plot.label.text = "Сбор +" + value;
     }
 }

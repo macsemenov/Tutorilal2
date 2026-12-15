@@ -15,18 +15,23 @@ public class Plant : MonoBehaviour
     public float fruitInterval = 0.5f;
     public float dropInterval = 0.5f;
 
-    public bool Ready { get; protected set; }
-    public virtual int Value => 4;
-    public float sizeFactor = 1f;
+    [Header("Harvest")]
+    public int price;
+    public int value;
+    public bool ready;
+    public bool isTree;
+    public string hint;
+    public GameObject fencePrefab;
+    public GardenPlot plot;
 
     public void ClearFruit()
     {
-        foreach (var fruit in fruits)
-            if (fruit) Destroy(fruit.gameObject);
+        foreach (GardenFruit fruit in fruits)
+            Destroy(fruit.gameObject);
         fruits.Clear();
     }
 
-    protected List<GardenFruit> fruits = new();
+    protected List<GardenFruit> fruits = new List<GardenFruit>();
 
     protected IEnumerator Grow(Transform part, float duration)
     {
@@ -53,7 +58,7 @@ public class Plant : MonoBehaviour
         foreach (Transform point in spawnPoints)
         {
             GameObject obj = Instantiate(fruitPrefab, point.position, point.rotation, point);
-            obj.transform.localScale *= sizeFactor;
+
             GardenFruit fruit = obj.GetComponent<GardenFruit>();
             fruit.plant = this;
             fruit.turnBlack = turnBlack;
@@ -75,9 +80,12 @@ public class Plant : MonoBehaviour
         {
             fruit.transform.SetParent(null, true);
             fruit.body.isKinematic = false;
+            fruit.fallen = true;
+            UpdateValue();
             yield return new WaitForSeconds(dropInterval);
         }
     }
 
+    public virtual void UpdateValue() { }
     public virtual void FruitLanded() { }
 }

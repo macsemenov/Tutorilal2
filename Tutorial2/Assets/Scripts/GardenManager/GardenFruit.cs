@@ -12,6 +12,7 @@ public class GardenFruit : MonoBehaviour
     public AudioSource audioSource;
 
     public bool ripe;
+    public bool fallen;
     private bool landed;
 
     private void Awake()
@@ -40,6 +41,7 @@ public class GardenFruit : MonoBehaviour
 
         renderer.material.color = to;
         ripe = true;
+        plant.UpdateValue();
     }
 
     private void OnCollisionEnter(Collision collision)

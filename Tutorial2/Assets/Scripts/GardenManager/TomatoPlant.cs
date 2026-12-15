@@ -10,22 +10,29 @@ public class TomatoPlant : Plant
     public Color rottenColor = Color.black;
 
     private int landedFruits;
-    public override int Value
+
+    public override void UpdateValue()
     {
-        get
+        value = 0;
+        foreach (GardenFruit fruit in fruits)
         {
-            int sum = 0;
-            foreach (var fruit in fruits)
-                if (fruit.body.isKinematic) sum += fruit.ripe ? 5 : 1;
-            return sum;
+            if (fruit.fallen) continue;
+            if (fruit.ripe)
+                value += 5;
+            else
+                value += 1;
         }
+        if (!ready) return;
+        plot.label.text = "Сбор +" + value;
+        if (value == 0) plot.label.text = "Убрать";
     }
 
     private IEnumerator Start()
     {
         yield return Grow(foliage, growTime);
         yield return SpawnFruits(true, rottenColor);
-        Ready = true;
+        ready = true;
+        UpdateValue();
 
         // Each fruit ripens from its own creation time.
         while (!fruits[fruits.Count - 1].ripe)

@@ -1,0 +1,20 @@
+fileFormatVersion: 2
+guid: 63d8f7a1ae123fb2e37ffd67666f64f0
+ModelImporter:
+  serializedVersion: 22200
+  internalIDToNameTable:
+  - first:
+      43: 4300000
+    second: OrchardFence
+  externalObjects: {}
+  materials:
+    materialImportMode: 0
+  meshes:
+    globalScale: 1
+    fileIdsGeneration: 1
+    addColliders: 0
+    useFileUnits: 0
+    useFileScale: 0
+  tangentSpace:
+    normalSmoothAngle: 0
+    normalImportMode: 1
