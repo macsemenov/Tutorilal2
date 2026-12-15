@@ -64,9 +64,9 @@ public static class GardenWeatherSetup
             light.type = LightType.Directional;
         }
 
-        var particles = CreateRain(root.transform);
-        var camera = Camera.main;
-        controller.Configure(sunnyVolume, cloudyVolume, light, particles, camera);
+        var resources = Object.FindFirstObjectByType<ResourceManager>(FindObjectsInactive.Include);
+        var particles = resources.rain.GetComponent<ParticleSystem>();
+        controller.Configure(sunnyVolume, cloudyVolume, light, particles, null);
         controller.Mode = GardenWeatherController.WeatherMode.Sunny;
 
         EditorUtility.SetDirty(controller);
@@ -86,93 +86,6 @@ public static class GardenWeatherSetup
         volume.priority = 10f;
         volume.sharedProfile = profile;
         return volume;
-    }
-
-    private static ParticleSystem CreateRain(Transform parent)
-    {
-        var child = parent.Find("Rain");
-        var obj = child != null ? child.gameObject : new GameObject("Rain");
-        obj.transform.SetParent(parent, false);
-
-        var system = obj.GetComponent<ParticleSystem>();
-        if (system == null) system = obj.AddComponent<ParticleSystem>();
-
-        var main = system.main;
-        main.loop = true;
-        main.playOnAwake = false;
-        main.duration = 4;
-        main.startLifetime = 1.55f;
-        main.startSpeed = 12f;
-        main.startSize = 0.052f;
-        main.startColor = new Color(0.74f, 0.85f, 1f, 0.62f);
-        main.maxParticles = 3000;
-        main.simulationSpace = ParticleSystemSimulationSpace.World;
-
-        var emission = system.emission;
-        emission.enabled = true;
-        emission.rateOverTime = 500f;
-
-        var shape = system.shape;
-        shape.enabled = true;
-        shape.shapeType = ParticleSystemShapeType.Box;
-        shape.scale = new Vector3(23f, 0.2f, 17f);
-
-        var velocity = system.velocityOverLifetime;
-        velocity.enabled = true;
-        velocity.space = ParticleSystemSimulationSpace.World;
-        velocity.x = 0.8f;
-
-        var renderer = obj.GetComponent<ParticleSystemRenderer>();
-        renderer.renderMode = ParticleSystemRenderMode.Stretch;
-        renderer.lengthScale = 4.4f;
-        renderer.velocityScale = 0.025f;
-        renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-        renderer.receiveShadows = false;
-
-        const string materialPath = ProfileFolder + "/RainParticles.mat";
-        Material material = AssetDatabase.LoadAssetAtPath<Material>(materialPath);
-        if (material == null)
-        {
-            Shader shader = Shader.Find("Universal Render Pipeline/Particles/Unlit");
-            if (shader == null) shader = Shader.Find("Particles/Standard Unlit");
-            if (shader != null)
-            {
-                material = new Material(shader) { name = "RainParticles" };
-                // Transparent thin streaks, rather than opaque particle squares.
-                material.SetFloat("_Surface", 1f);
-                material.SetFloat("_Blend", 0f);
-                material.SetFloat("_ZWrite", 0f);
-                material.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
-                material.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
-
-                const string texturePath = ProfileFolder + "/RainStreak.asset";
-                Texture2D streak = AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath);
-                if (streak == null)
-                {
-                    streak = new Texture2D(8, 64, TextureFormat.RGBA32, false);
-                    streak.name = "RainStreak";
-                    streak.wrapMode = TextureWrapMode.Clamp;
-                    for (int y = 0; y < 64; y++)
-                    {
-                        float longitudinal = Mathf.Sin(Mathf.PI * (y + 0.5f) / 64f);
-                        for (int x = 0; x < 8; x++)
-                        {
-                            float u = (x - 3.5f) / 3.5f;
-                            float alpha = Mathf.Pow(Mathf.Max(0f, 1f - u * u), 3f) * longitudinal * 0.75f;
-                            streak.SetPixel(x, y, new Color(0.82f, 0.91f, 1f, alpha));
-                        }
-                    }
-                    streak.Apply();
-                    AssetDatabase.CreateAsset(streak, texturePath);
-                }
-                if (material.HasProperty("_BaseMap")) material.SetTexture("_BaseMap", streak);
-                if (material.HasProperty("_BaseColor")) material.SetColor("_BaseColor", Color.white);
-                AssetDatabase.CreateAsset(material, materialPath);
-            }
-        }
-        if (material != null) renderer.sharedMaterial = material;
-        system.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-        return system;
     }
 
     [MenuItem("GardenManager/Weather/Sunny")]
@@ -221,7 +134,7 @@ public class GardenWeatherControllerEditor : Editor
             EditorSceneManager.MarkSceneDirty(controller.gameObject.scene);
         }
         EditorGUILayout.EndHorizontal();
-        EditorGUILayout.HelpBox("Preview post processing requires the Scene View Post Processing toggle. Rain particles animate in Play mode.", MessageType.Info);
+        EditorGUILayout.HelpBox("Preview post processing requires the Scene View Post Processing toggle. Select Rain in the scene to preview particles.", MessageType.Info);
     }
 }
 #endif
