@@ -15,6 +15,17 @@ public class Plant : MonoBehaviour
     public float fruitInterval = 0.5f;
     public float dropInterval = 0.5f;
 
+    public bool Ready { get; protected set; }
+    public virtual int Value => 4;
+    public float sizeFactor = 1f;
+
+    public void ClearFruit()
+    {
+        foreach (var fruit in fruits)
+            if (fruit) Destroy(fruit.gameObject);
+        fruits.Clear();
+    }
+
     protected List<GardenFruit> fruits = new();
 
     protected IEnumerator Grow(Transform part, float duration)
@@ -42,6 +53,7 @@ public class Plant : MonoBehaviour
         foreach (Transform point in spawnPoints)
         {
             GameObject obj = Instantiate(fruitPrefab, point.position, point.rotation, point);
+            obj.transform.localScale *= sizeFactor;
             GardenFruit fruit = obj.GetComponent<GardenFruit>();
             fruit.plant = this;
             fruit.turnBlack = turnBlack;
