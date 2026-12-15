@@ -20,7 +20,6 @@ public sealed class GardenSceneRain : MonoBehaviour
         rain.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         var main = rain.main;
         main.loop = true;
-        main.duration = 4f;
         main.playOnAwake = false;
         main.startLifetime = 1.6f;
         main.startSpeed = 0f;
