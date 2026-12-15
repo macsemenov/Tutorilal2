@@ -49,7 +49,7 @@ MonoBehaviour:
   value: 10
   isTree: 1
   hint: "Яблоня приносит по 10 монет за цикл. Выбери дальний ряд."
-  fencePrefab: {fileID: 0}
+  fencePrefab: {fileID: 100, guid: 12e034d8ef3f515c6e3256ece448bc21, type: 3}
   foliage: {fileID: 2650780373007387593}
   growTime: 30
   fruitPrefab: {fileID: 100, guid: fc88d4acc87e4c15a37754fba5120b1f, type: 3}

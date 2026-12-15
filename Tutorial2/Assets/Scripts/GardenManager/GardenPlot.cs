@@ -27,7 +27,7 @@ public class GardenPlot : MonoBehaviour
         crop = Instantiate(seed, transform.position, Quaternion.identity);
         crop.plot = this;
         if (seed.fencePrefab != null)
-            fence = Instantiate(seed.fencePrefab, transform.position, Quaternion.identity);
+            fence = Instantiate(seed.fencePrefab, transform);
         label.text = "Растёт...";
         resources.ui.ShowMessage(seed.hint);
     }
@@ -50,6 +50,7 @@ public class GardenPlot : MonoBehaviour
         crop.ClearFruit();
         Destroy(crop.gameObject);
         Destroy(fence);
+        fence = null;
         crop = null;
         label.text = "Посадить";
     }

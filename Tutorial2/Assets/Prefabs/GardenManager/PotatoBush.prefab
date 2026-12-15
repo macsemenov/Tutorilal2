@@ -51,7 +51,7 @@ MonoBehaviour:
   value: 4
   isTree: 0
   hint: "Картофель. Нажми на ближнюю грядку, через 5 секунд собери урожай за 4 монеты."
-  fencePrefab: {fileID: 0}
+  fencePrefab: {fileID: 100, guid: 925b22acb59eef03f5e688dd0a60a338, type: 3}
   foliage: {fileID: 8284750714673756279}
   growTime: 3
   fruitPrefab: {fileID: 0}
