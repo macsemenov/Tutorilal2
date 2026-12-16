@@ -6,6 +6,7 @@ public class FpsController : MonoBehaviour
 {
     [SerializeField] private InputActionAsset controls;
     [SerializeField] private Transform cameraTransform;
+    [SerializeField] private GameObject crosshair;
 
     [Header("Movement")]
     [SerializeField] private float walkSpeed = 4f;
@@ -41,6 +42,7 @@ public class FpsController : MonoBehaviour
     private void OnDisable()
     {
         player.Disable();
+        crosshair.SetActive(false);
         Cursor.lockState = CursorLockMode.None;
     }
 
@@ -59,6 +61,9 @@ public class FpsController : MonoBehaviour
             Look();
         }
 
+        bool locked = Cursor.lockState == CursorLockMode.Locked;
+        if (crosshair.activeSelf != locked)
+            crosshair.SetActive(locked);
         Move();
     }
 
