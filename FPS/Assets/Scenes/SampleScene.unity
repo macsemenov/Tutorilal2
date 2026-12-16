@@ -470,7 +470,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 090d3adfad5d455481a2d73efc5dff47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  controls: {fileID: -944628639613478452, guid: ec82916ff72046e5816347e5a6c1b740, type: 3}
+  controls: {fileID: -944628639613478452, guid: f5edda9be3424d9f8ae480c0752ffa52, type: 3}
   cameraTransform: {fileID: 330585546}
   walkSpeed: 4
   sprintSpeed: 7
@@ -3495,7 +3495,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 937fa752f2664d91a71a0b24b5346522, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  controls: {fileID: -944628639613478452, guid: ec82916ff72046e5816347e5a6c1b740, type: 3}
+  controls: {fileID: -944628639613478452, guid: f5edda9be3424d9f8ae480c0752ffa52, type: 3}
   view: {fileID: 330585546}
   muzzle: {fileID: 40071}
   projectile: {fileID: 50006, guid: e08ed61e95f741c282dd412595734ceb, type: 3}
