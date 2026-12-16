@@ -73,4 +73,5 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 61f814d51bd74c358aeca1a7525db9bc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier:
+  impactEffect: {fileID: 51002, guid: 32cb7d8550d340a894a7b2c7dc1b3d58, type: 3}

@@ -1,16 +1,16 @@
-using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody), typeof(SphereCollider))]
 public class EnergyOrb : MonoBehaviour
 {
-    private Rigidbody body;
+    [SerializeField] private ParticleSystem impactEffect;
+
     private SphereCollider sphere;
     private Material glow;
 
     public void Launch(Collider owner, Vector3 velocity)
     {
-        body = GetComponent<Rigidbody>();
+        Rigidbody body = GetComponent<Rigidbody>();
         sphere = GetComponent<SphereCollider>();
         Physics.IgnoreCollision(sphere, owner);
         body.linearVelocity = velocity;
@@ -26,19 +26,8 @@ public class EnergyOrb : MonoBehaviour
         if (!sphere.enabled) return;
 
         sphere.enabled = false;
-        body.isKinematic = true;
-        StartCoroutine(Flash());
-    }
-
-    private IEnumerator Flash()
-    {
-        glow.SetColor("_EmissionColor", new Color(4f, 1.4f, 0.1f));
-        Vector3 size = transform.localScale;
-        for (float t = 0; t < 1f; t += Time.deltaTime / 0.16f)
-        {
-            transform.localScale = size * Mathf.Lerp(1.8f, 0f, t);
-            yield return null;
-        }
+        ContactPoint contact = collision.GetContact(0);
+        Instantiate(impactEffect, contact.point, Quaternion.LookRotation(contact.normal));
         Destroy(gameObject);
     }
 
