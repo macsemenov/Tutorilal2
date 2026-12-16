@@ -10,6 +10,14 @@
 /Tutorial2/[Bb]uilds/
 /Tutorial2/[Ll]ogs/
 /Tutorial2/[Uu]ser[Ss]ettings/
+
+/FPS/[Ll]ibrary/
+/FPS/[Tt]emp/
+/FPS/[Oo]bj/
+/FPS/[Bb]uild/
+/FPS/[Bb]uilds/
+/FPS/[Ll]ogs/
+/FPS/[Uu]ser[Ss]ettings/
 *.log
 
 # By default unity supports Blender asset imports, *.blend1 blender files do not need to be commited to version control.
