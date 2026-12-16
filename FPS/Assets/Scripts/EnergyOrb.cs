@@ -23,8 +23,6 @@ public class EnergyOrb : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (!sphere.enabled) return;
-
         sphere.enabled = false;
         body.isKinematic = true;
         StartCoroutine(Flash());
@@ -44,6 +42,6 @@ public class EnergyOrb : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (glow != null) Destroy(glow);
+        Destroy(glow);
     }
 }
