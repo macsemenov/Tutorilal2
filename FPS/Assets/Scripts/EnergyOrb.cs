@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody), typeof(SphereCollider))]
 public class EnergyOrb : MonoBehaviour
@@ -25,8 +25,20 @@ public class EnergyOrb : MonoBehaviour
     {
         if (!sphere.enabled) return;
 
+
         sphere.enabled = false;
         ContactPoint contact = collision.GetContact(0);
+
+        Rigidbody target = collision.rigidbody;
+
+        if (target != null)
+        {
+            Debug.Log($"Contact: {contact.point}");
+            Debug.Log($"Center: {target.worldCenterOfMass}");
+            Debug.Log($"Impulse: {collision.impulse}");
+            Debug.Log($"Angular velocity: {target.angularVelocity}");
+        }
+
         Instantiate(impactEffect, contact.point, Quaternion.LookRotation(contact.normal));
         Destroy(gameObject);
     }
