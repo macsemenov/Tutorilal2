@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(CharacterController))]
@@ -33,18 +33,18 @@ public class FpsController : MonoBehaviour
         jump = player.FindAction("Jump", true);
     }
 
-    private void OnEnable()
+    private void Start()
     {
         player.Enable();
         Cursor.lockState = CursorLockMode.Locked;
     }
 
-    private void OnDisable()
-    {
-        player.Disable();
-        crosshair.SetActive(false);
-        Cursor.lockState = CursorLockMode.None;
-    }
+    //private void OnDisable()
+    //{
+    //    player.Disable();
+    //    crosshair.SetActive(false);
+    //    Cursor.lockState = CursorLockMode.None;
+    //}
 
     private void Update()
     {
