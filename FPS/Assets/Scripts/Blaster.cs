@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Blaster : MonoBehaviour
@@ -40,13 +40,12 @@ public class Blaster : MonoBehaviour
         // The ray only selects an aim point. The orb handles collisions.
         Vector3 aim = view.position + view.forward * 50f;
         if (Physics.Raycast(view.position, view.forward, out RaycastHit hit,
-                50f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+                50f, Physics.DefaultRaycastLayers))
             aim = hit.point;
 
         Vector3 start = muzzle.position;
         // Keep the orb on our side of a nearby wall.
-        if (Physics.Linecast(view.position, start, Physics.DefaultRaycastLayers,
-                QueryTriggerInteraction.Ignore))
+        if (Physics.Linecast(view.position, start, Physics.DefaultRaycastLayers))
             start = view.position;
 
         EnergyOrb orb = Instantiate(projectile, start, Quaternion.identity);
